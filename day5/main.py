@@ -1,6 +1,3 @@
-with open("input.txt", "r") as f:
-    barcodes = f.read().split()
-
 import itertools
 import collections
 import functools
