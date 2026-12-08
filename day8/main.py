@@ -49,17 +49,17 @@ def find_original_position(pos):
     return original_pos
 
 
-original_string = "abcde"
-starting_pos = 100000000000060
+seed = "abcde"
+start = 100000000000060
 length = 8
 
-num_original_chars = len(original_string)
-positions = range(starting_pos-1, starting_pos+length-1)
+num_original_chars = len(seed)
+positions = range(start-1, start+length-1)
 
 password = ""
 for position in positions:
     while position>=num_original_chars:
         # we are searching 0-indexed positions, but find_original_position is based on 1-indexed positions, which is also returns :shrug:
         position = find_original_position(position+1)
-    password = password + original_string[position]
+    password = password + seed[position]
 print(password)
